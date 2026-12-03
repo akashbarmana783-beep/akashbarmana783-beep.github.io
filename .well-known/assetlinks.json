@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.akash.gymguide",
+    "sha256_cert_fingerprints": ["40:67:34:34:B5:F5:78:90:69:F0:F3:CF:FE:6A:6F:46:11:BF:C8:56:7F:16:7E:6A:08:36:C8:2F:96:8F:12:93"]
+  }
+}]
