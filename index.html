@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gym Guide</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f7a55">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2a24;--mut:#6b7a72;--acc:#1f7a55;--acc2:#e8f3ed;--bd:#dcdad2;--red:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211c;--ink:#e8f0eb;--mut:#93a39a;--acc:#3fb887;--acc2:#1d3328;--bd:#2a3730;--red:#e5705f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;padding-bottom:70px}
+header{padding:16px 16px 4px}h1{margin:0;font-size:24px}
+.sub{color:var(--mut);font-size:14px;margin-top:2px}
+main{padding:12px 16px;max-width:640px;margin:auto}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;padding:14px 4px;cursor:pointer}
+.tabs button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:20px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:17px}.meta{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);font-size:12px;padding:2px 8px;border-radius:10px;margin-right:6px}
+.row{display:flex;gap:8px;margin-top:8px}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.d{color:var(--red)}
+label{display:block;font-size:14px;margin:10px 0 4px;color:var(--mut)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.big{font-size:30px;font-weight:700;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.grid div{background:var(--acc2);border-radius:10px;padding:10px 4px}.grid b{display:block;font-size:20px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><h1>Gym Guide</h1><div class="sub">Workout + Diet, beginner se advance tak. Sab edit ho sakta hai.</div></header>
+<main>
+<section id="t-work">
+  <div class="chips" id="lvl"></div>
+  <div class="chips" id="cat"></div>
+  <div id="list"></div>
+  <div class="card" id="form">
+    <h3 id="ftitle">Naya exercise add karo</h3>
+    <label>Naam</label><input id="fn">
+    <label>Category</label><select id="fc"></select>
+    <label>Level</label><select id="fl"></select>
+    <label>Sets x reps / time</label><input id="fs" placeholder="3 x 12">
+    <label>Kaise karna hai</label><textarea id="fh" rows="3"></textarea>
+    <div class="row"><button class="btn p" id="save">Save</button><button class="btn" id="cancel">Cancel</button></div>
+  </div>
+  <div class="row"><button class="btn" id="reset">Sab default par wapas</button></div>
+</section>
+<section id="t-diet" class="hide">
+  <div class="card">
+    <label>Age (saal)</label><input id="age" type="number" value="19">
+    <label>Weight (kg)</label><input id="wt" type="number" value="55">
+    <label>Height (cm)</label><input id="ht" type="number" value="169">
+    <label>Gender</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select>
+    <label>Activity</label><select id="act"><option value="1.2">Kam (desk, no workout)</option><option value="1.375">Halka (1-3 din)</option><option value="1.55" selected>Medium (3-5 din)</option><option value="1.725">Heavy (6-7 din)</option><option value="1.9">Bahut heavy (2 baar/din)</option></select>
+    <label>Goal</label><select id="goal"><option value="0">Weight maintain</option><option value="400" selected>Muscle / weight badhana</option><option value="-400">Fat kam karna</option></select>
+  </div>
+  <div class="card" id="out"></div>
+</section>
+<section id="t-help" class="hide">
+  <div class="card"><h3>Safe training</h3><div class="meta">Warm-up 5-10 min karo. Dard ho to rukk jao. Naya ho to Beginner se shuru karo, har hafte thoda badhao. Diet ke numbers andaza hain, medical advice nahi. Bimari ya doubt ho to doctor / dietitian se pucho.</div></div>
+</section>
+</main>
+<nav class="tabs"><button class="on" data-t="work">Workout</button><button data-t="diet">Diet</button><button data-t="help">Info</button></nav>
+<script>
+const LV=["Beginner","Intermediate","Advanced"],CA=["Strength","Endurance","Martial Arts","Speed","Flexibility","Mental"];
+const DEF=[
+["Push-ups","Strength",0,"3 x 8-12","Haath kandhe ki chaudai par, body seedhi, chest zameen ke paas tak."],
+["Bodyweight Squat","Strength",0,"3 x 15","Pair kandhe jitne chaude, ghutne ungli ke upar, peeth seedhi."],
+["Plank","Strength",0,"3 x 30 sec","Kohni ke bal, pet tight, kamar neeche na jaye."],
+["Pull-ups","Strength",1,"4 x 6-8","Poora latak ke thodi chin bar ke upar tak kheencho."],
+["Dumbbell Bench Press","Strength",1,"4 x 10","Chest ke level se upar dabao, dheere neeche lao."],
+["Deadlift","Strength",2,"5 x 5","Peeth seedhi, bar pair ke paas, kulhe se uthao. Pehle halka weight."],
+["Weighted Pull-ups","Strength",2,"5 x 5","Belt se weight lagao, controlled upar-neeche."],
+["Pistol Squat","Strength",2,"3 x 5 har pair","Ek pair par poora neeche jao, balance rakho."],
+["Brisk Walk / Jog","Endurance",0,"20 min","Aise chalo ki baat kar sako."],
+["Interval Run","Endurance",1,"6 x 400m","400m tez, 90 sec aaram, repeat."],
+["Tempo Run","Endurance",1,"20 min","Comfortably hard speed par lagatar."],
+["Long Run","Endurance",2,"60 min","Dheemi speed, saans control mein."],
+["Shadow Boxing","Martial Arts",0,"3 x 2 min","Jab, cross, hook, footwork. Guard upar."],
+["Heavy Bag Combos","Martial Arts",1,"5 x 3 min","1-2-3 combos, har punch mein kamar ghumao."],
+["Karate Kata Practice","Martial Arts",1,"3 rounds","Ek kata dheere phir tezi se, stance par dhyan."],
+["Wrestling Sprawl + Shoot","Martial Arts",2,"4 x 10","Sprawl karo, uthke double-leg shoot."],
+["Skipping Rope","Speed",0,"5 x 1 min","Halke kudo, kalai se ghumao."],
+["Ladder / Cone Drills","Speed",1,"5 rounds","Chhote tez kadam, footwork saaf."],
+["Sprints","Speed",2,"8 x 50m","Full speed, beech mein poora aaram."],
+["Reaction Ball Catch","Speed",2,"3 x 2 min","Ball dewar par maro, bounce par pakdo."],
+["Hamstring Stretch","Flexibility",0,"3 x 30 sec","Pair aage, aage jhuko, ghutna na mudo."],
+["Hip Opener (Pigeon)","Flexibility",1,"3 x 45 sec","Kulhe ko neeche dabao, saans lambi."],
+["Full Splits Progression","Flexibility",2,"5 min","Dheere dheere neeche, jabardasti nahi."],
+["Box Breathing","Mental",0,"5 min","4 sec andar, 4 roko, 4 bahar, 4 roko."],
+["Visualization","Mental",1,"10 min","Aankhein band, apna race / fight shuru se aakhir tak socho."],
+["Cold Focus Drill","Mental",2,"10 min","Mushkil kaam ke beech shant rehna practice karo."]
+].map((e,i)=>({id:"d"+i,n:e[0],c:e[1],l:e[2],s:e[3],h:e[4]}));
+let data=load(),lv=0,ca="All",eid=null;
+function load(){try{const s=localStorage.getItem("gym_v1");if(s)return JSON.parse(s)}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function store(){try{localStorage.setItem("gym_v1",JSON.stringify(data))}catch(e){}}
+const $=id=>document.getElementById(id);
+function chips(el,items,cur,fn){el.innerHTML="";items.forEach((x,i)=>{const b=document.createElement("button");b.className="chip"+(cur===(typeof x==="string"?x:i)?" on":"");b.textContent=x;b.onclick=()=>fn(typeof x==="string"?x:i);el.appendChild(b)})}
+function render(){
+  chips($("lvl"),LV,lv,v=>{lv=v;render()});chips($("cat"),["All",...CA],ca,v=>{ca=v;render()});
+  const L=$("list");L.innerHTML="";
+  const arr=data.filter(e=>e.l===lv&&(ca==="All"||e.c===ca));
+  if(!arr.length)L.innerHTML='<div class="card meta">Yahan koi exercise nahi. Neeche se add karo.</div>';
+  arr.forEach(e=>{const d=document.createElement("div");d.className="card";
+    d.innerHTML=`<h3></h3><div><span class="tag"></span><span class="meta"></span></div><p class="meta" style="margin:8px 0 0"></p><div class="row"><button class="btn">Edit</button><button class="btn d">Delete</button></div>`;
+    d.querySelector("h3").textContent=e.n;d.querySelector(".tag").textContent=e.c;d.querySelector("span.meta").textContent=e.s;d.querySelector("p").textContent=e.h;
+    const bs=d.querySelectorAll("button");bs[0].onclick=()=>edit(e.id);bs[1].onclick=()=>{data=data.filter(x=>x.id!==e.id);store();render()};
+    L.appendChild(d)})}
+function fill(sel,items){sel.innerHTML=items.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}
+fill($("fc"),CA);fill($("fl"),LV);
+function edit(id){eid=id;const e=data.find(x=>x.id===id);$("ftitle").textContent="Exercise edit karo";
+  $("fn").value=e.n;$("fc").value=CA.indexOf(e.c);$("fl").value=e.l;$("fs").value=e.s;$("fh").value=e.h;$("form").scrollIntoView()}
+function clearForm(){eid=null;$("ftitle").textContent="Naya exercise add karo";["fn","fs","fh"].forEach(i=>$(i).value="")}
+$("cancel").onclick=clearForm;
+$("save").onclick=()=>{const n=$("fn").value.trim();if(!n){$("fn").focus();return}
+  const o={n,c:CA[+$("fc").value],l:+$("fl").value,s:$("fs").value.trim(),h:$("fh").value.trim()};
+  if(eid){Object.assign(data.find(x=>x.id===eid),o)}else{data.push({id:"u"+Date.now(),...o})}
+  lv=o.l;store();clearForm();render()};
+$("reset").onclick=()=>{if(confirm("Saare changes hata kar default list lagau?")){data=JSON.parse(JSON.stringify(DEF));store();render()}};
+function diet(){
+  const a=+$("age").value,w=+$("wt").value,h=+$("ht").value;
+  if(!(a>0&&w>0&&h>0)){$("out").innerHTML='<div class="meta">Age, weight, height bharo.</div>';return}
+  const bmr=10*w+6.25*h-5*a+($("sex").value==="m"?5:-161);
+  const tdee=bmr*$("act").value;
+  let cal=Math.max(tdee+(+$("goal").value),bmr);
+  const p=Math.round(w*(+$("goal").value>0?2:1.8)),f=Math.round(cal*0.25/9),c=Math.round((cal-p*4-f*9)/4);
+  const bmi=(w/((h/100)**2)).toFixed(1);
+  $("out").innerHTML=`<div class="meta">Roz ki calories</div><div class="big">${Math.round(cal)} kcal</div>
+  <div class="meta">Maintenance: ${Math.round(tdee)} kcal | BMI: ${bmi}</div>
+  <div class="grid" style="margin-top:12px"><div><b>${p} g</b>Protein</div><div><b>${c} g</b>Carbs</div><div><b>${f} g</b>Fat</div></div>
+  <p class="meta">Paani: roz kam se kam ${(w*0.035).toFixed(1)} litre. Calories BMR se neeche nahi jaati. Ye andaza hai, doctor ki salah nahi.</p>`}
+["age","wt","ht","sex","act","goal"].forEach(i=>$(i).addEventListener("input",diet));
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["work","diet","help"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t))});
+render();diet();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
